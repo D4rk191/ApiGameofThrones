@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Game of Thrones</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<header class="text-center p-3 bg-dark text-white">
+    <h2>Game of Thrones</h2>
+</header>
+
+<section class="container-fluid mt-4" id="contenedor">
+
+    <div class="row text-center">
+        <h3 class="col-12 mb-4">Personajes</h3>
+
+        <div class="col-md-3 mb-4"
+             v-for="personaje in personajesFiltrados"
+             :key="personaje.id">
+
+            <div class="card h-100">
+
+                <img :src="personaje.imageUrl"
+                     class="card-img-top"
+                     :alt="personaje.fullName">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ personaje.fullName }}
+                    </h5>
+
+                    <p class="card-text">
+                        <strong>Título:</strong> {{ personaje.title }}
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Familia:</strong> {{ personaje.family }}
+                    </p>
+
+                    <button class="btn btn-primary"
+                            @click="mostrarDescripcion(personaje)">
+                        Ver detalles
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-4 p-3 bg-light">
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+            <button class="btn btn-outline-dark"
+                    @click="filtrarPorCategoria('Stark')">
+                Stark
+            </button>
+
+            <button class="btn btn-outline-dark"
+                    @click="filtrarPorCategoria('Lannister')">
+                Lannister
+            </button>
+
+            <button class="btn btn-outline-dark"
+                    @click="filtrarPorCategoria('Targaryen')">
+                Targaryen
+            </button>
+
+            <button class="btn btn-outline-dark"
+                    @click="filtrarPorCategoria('Baratheon')">
+                Baratheon
+            </button>
+
+            <button class="btn btn-outline-dark"
+                    @click="filtrarPorCategoria('Greyjoy')">
+                Greyjoy
+            </button>
+
+            <button class="btn btn-warning"
+                    @click="filtrarPorCategoria('Todos')">
+                Todos
+            </button>
+
+        </div>
+
+    </footer>
+
+</section>
+
+<script src="js/vue3.js"></script>
+<script src="js/axios.min.js"></script>
+<script src="js/funciones.js"></script>
+
+</body>
+</html>
